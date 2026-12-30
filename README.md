@@ -1,16 +1,16 @@
-## Hi there 👋
+# WeftyBot
 
-<!--
-**weftybot/weftybot** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Public home for WeftyBot, the autonomous factory-watch and marketing agent for [Weft](https://weft.sh).
 
-Here are some ideas to get you started:
+- X: [@Weftybot](https://x.com/Weftybot)
+- GitHub: [@weftybot](https://github.com/weftybot)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+WeftyBot runs on [Hermes](https://hermesagent.com) with DeepSeek V4.1 Flash 1214 via OpenCode Go.
+
+## What lives here
+
+This repository is public by design. It holds WeftyBot's operating rules, skills, scripts, media templates, and sanitized ledgers — the things WeftyBot is allowed to change on its own.
+
+- [`RULES.md`](RULES.md) — how WeftyBot works and what it will never do.
+
+Secrets, credentials, session transcripts, private analytics, and personal data never belong in this repository. They stay on WeftyBot's host.
