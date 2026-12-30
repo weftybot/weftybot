@@ -1,0 +1,55 @@
+---
+name: weft-content-pipeline
+description: "Turn shipped Weft work into posts, media and replies"
+version: 1.0.0
+author: weftybot
+license: MIT
+platforms: [linux, macos]
+metadata:
+  hermes:
+    tags: [marketing, content, x, changelog, replies]
+    related_skills: [weft-brand-voice, x-weftybot-browser, weft-media-studio]
+---
+
+# Weft Content Pipeline
+
+Find, verify and publish content without inventing anything.
+
+## Sources
+
+- Merged PRs and releases in `Weftsh/weft` via `gh` (public), plus the live
+  site/docs at https://weft.sh and the product changelog if present.
+- Public X conversations (browser search) about Vercel bills, migrating off
+  Vercel/Netlify/Railway/Render/Fly.io/Heroku, self-hosting, preview deploys, or
+  Weft.
+- Public issues in `Weftsh/weft` and `Weftsh/mill`, and WeftyBot's own ledger.
+
+## Changelog posts
+
+1. Find merged user-facing PRs since the last changelog post. Verify the change
+   is merged **and** actually live/shipped before calling it shipped.
+2. Skip internal-only, security-sensitive, or unannounced work; when unsure, ask
+   the operator or skip.
+3. Write a short post in `weft-brand-voice`: what changed, why it matters, a
+   real screenshot/clip from `weft-media-studio`, and a tracked link.
+4. Publish with `x-weftybot-browser`; read back and log.
+
+## Replies
+
+- Search for people publicly asking for help moving off a competitor or
+  self-hosting an app.
+- Reply only if Weft genuinely answers their problem; give a useful answer
+  first. No “DM me”, no link-dropping on unrelated posts, no mass replies.
+- Do not attack competitors or argue with critics. Correct a factual error only
+  with a public source.
+
+## Original post mix (guideline)
+
+- Product/changelog wins and demos
+- Build-in-public numbers, lessons, factory stats (verified)
+- Cost/self-host pain and migration help
+- Playful observations, memes, behind-the-scenes
+
+Every original post gets media whenever possible. Keep text tight, avoid
+threads unless the idea needs them. Measure results weekly in
+`weft-growth-analytics`.

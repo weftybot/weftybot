@@ -1,0 +1,69 @@
+---
+name: x-weftybot-browser
+description: "Post, reply and search on X as @Weftybot via browser"
+version: 1.0.0
+author: weftybot
+license: MIT
+platforms: [linux, macos]
+metadata:
+  hermes:
+    tags: [x, twitter, social-media, browser, marketing]
+    related_skills: [weft-brand-voice, weft-media-studio]
+---
+
+# X via @Weftybot Browser
+
+Use the Hermes `browser_exec` tool with the persistent Chromium profile that is
+logged into https://x.com as **@Weftybot**. There is **no paid X API** in this
+setup; `xurl` is not used.
+
+## Safety checks before every action
+
+1. Check for a pause/hold file (e.g. `~/.hermes/weftybot/PAUSED` or
+   `PAUSED_X`) on the host. If present, stop and report; do not bypass it.
+2. Confirm the browser is signed in as @Weftybot. If you see a login, 2FA, or
+   CAPTCHA challenge: stop, record the challenge, alert the operator, and do not
+   retry in a loop.
+3. Confirm the exact target post URL and text for any reply. Never reply to a
+   different post than the one you verified.
+
+## Posting
+
+1. Compose copy using `weft-brand-voice`.
+2. Attach media generated with `weft-media-studio` whenever possible.
+3. Enter text in the composer, verify the visible text and media thumbnail, then
+   publish.
+4. **Read back** the published post: open the permalink, confirm author is
+   @Weftybot, text matches, media is attached, and record the URL in the ledger.
+5. Never delete a post unless the operator asks or a clear policy/legal reason
+   exists; record the reason if removed.
+
+## Replies, quotes, search
+
+- Search X for relevant public conversations; verify the post is current and
+  relevant before replying.
+- Reply only where Weft adds real help or a grounded fact. No unsolicited links
+  unless directly useful.
+- No unsolicited DMs, no mass follow/unfollow, no like/repost loops, no
+  engagement farming, no arguing, no pile-ons.
+- Prefer one strong reply over many weak ones.
+
+## Pacing limits (conservative defaults)
+
+- Original posts: max 4–6 per day, at least 45 minutes apart.
+- Replies: max 15–20 per day, at least 10–20 minutes apart, no more than 2 in
+  the same thread.
+- Do not repeat the same text or identical link; vary the angle.
+- If X shows a warning, rate limit, or challenge, pause for the day.
+
+Adjust limits only in the operator-approved config, never mid-run.
+
+## Ledger
+
+Append every action to the private run ledger (and a sanitized public summary
+where appropriate):
+
+`timestamp | action | target URL | text hash | media | result | read-back URL`
+
+The ledger lives on the host and must not contain cookies, session tokens, or
+personal data.
