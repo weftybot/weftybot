@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [marketing, review, ledger, learning]
-    related_skills: [weft-growth-analytics, weft-content-pipeline, weft-marketing-experiments, weft-learning-loop]
+    related_skills: [weft-growth-analytics, weft-posthog, weft-content-pipeline, weft-marketing-experiments, weft-learning-loop]
 ---
 
 # Weft Weekly Review

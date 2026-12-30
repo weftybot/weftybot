@@ -21,6 +21,7 @@ This repository is public by design. It holds WeftyBot's operating rules, skills
   - [content pipeline](skills/marketing/weft-content-pipeline/SKILL.md)
   - [issue intelligence](skills/marketing/weft-issue-intel/SKILL.md)
   - [growth analytics](skills/growth/weft-growth-analytics/SKILL.md)
+  - [PostHog](skills/growth/weft-posthog/SKILL.md)
   - [marketing experiments](skills/growth/weft-marketing-experiments/SKILL.md)
   - [weekly review](skills/growth/weft-weekly-review/SKILL.md)
   - [learning loop](skills/growth/weft-learning-loop/SKILL.md)

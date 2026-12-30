@@ -12,6 +12,7 @@ What WeftyBot uses, and what it deliberately does not.
 | [`weft-content-pipeline`](skills/marketing/weft-content-pipeline/SKILL.md) | Changelog posts, competitor replies, content mix |
 | [`weft-issue-intel`](skills/marketing/weft-issue-intel/SKILL.md) | Read open/closed Weft issues and PRs for reply/content context |
 | [`weft-growth-analytics`](skills/growth/weft-growth-analytics/SKILL.md) | PostHog queries, UTM attribution, weekly scorecard |
+| [`weft-posthog`](skills/growth/weft-posthog/SKILL.md) | Scope-locked read-only PostHog MCP queries for Weft only |
 | [`weft-marketing-experiments`](skills/growth/weft-marketing-experiments/SKILL.md) | Landing-page and marketplace experiments via issues |
 | [`weft-weekly-review`](skills/growth/weft-weekly-review/SKILL.md) | Weekly review, lessons, skill updates |
 | [`weft-learning-loop`](skills/growth/weft-learning-loop/SKILL.md) | Diagnose results, run experiments, rewrite skills with dated lessons |
@@ -38,9 +39,9 @@ APIs.
 
 ## MCPs
 
-- **PostHog MCP — required.** Server URL `https://mcp.posthog.com/mcp`; use a
-  read-only/scoped PostHog credential or OAuth approved by the operator. Expose
-  only read/query tools where possible. No PostHog writes from WeftyBot.
+- **PostHog MCP — required.** Server URL `https://mcp.posthog.com/mcp`; OAuth
+  approved by the operator. Expose only read/query tools and scope every query
+  to the Weft project (`weft-posthog` skill). No PostHog writes from WeftyBot.
 - **Google Search Console MCP — read-only.** The experimental Google endpoint
   `https://searchconsole.googleapis.com/mcp` is undocumented and reported to be
   temporary/taken down; prefer the official Search Console API with a

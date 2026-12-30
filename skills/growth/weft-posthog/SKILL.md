@@ -1,0 +1,94 @@
+---
+name: weft-posthog
+description: "Query only the Weft PostHog project, read-only"
+version: 1.0.0
+author: weftybot
+license: MIT
+platforms: [linux, macos]
+metadata:
+  hermes:
+    tags: [posthog, analytics, marketing, growth, mcp]
+    related_skills: [weft-growth-analytics, weft-learning-loop, weft-weekly-review]
+---
+
+# Weft PostHog
+
+Use the PostHog MCP only for the **Weft** project and only for **reads**.
+PostHog is connected through `https://mcp.posthog.com/mcp` with OAuth.
+
+## Scope lock: Weft only
+
+PostHog may contain other projects, other apps, and unrelated logs. Never query
+or report them.
+
+- The Weft project ID is stored on the host as `POSTHOG_WEFT_PROJECT_ID` (or in
+  the host-only config `~/.hermes/weft-posthog.json`). Read it from there.
+- **Every** query must be scoped to that project ID. If the tool takes a
+  `project_id`/project argument, pass the Weft ID explicitly. If a tool or SQL
+  query cannot be scoped, stop and ask the operator — do not run an org-wide
+  query.
+- If the project ID is missing or the tool returns multiple projects, list
+  projects only to identify Weft (name/slug), then save its ID; do not read
+  another project's events/logs.
+- Do not query PostHog Logs from other services; when using logs, filter to the
+  Weft project and Weft service/environment.
+- If you see data that clearly is not Weft, discard it and report the scope
+  mismatch; never include it in an issue, report, or post.
+
+## Connection hardening
+
+PostHog's MCP server supports server-enforced limits (see its FAQ):
+
+- Read-only mode: append `?readonly=true` to the MCP URL (or send header
+  `x-posthog-read-only: true`). Write tools are excluded/refused.
+- Split writes: `?split_writes=true` exposes `exec-read` and `exec-write`
+  separately instead of one `exec`; in Hermes exclude `exec-write` and use only
+  `exec-read`.
+- Project pinning: append `&project_id=<WEFT_PROJECT_ID>` to the MCP URL so the
+  session starts pinned to Weft; this is a starting context, not a hard boundary
+  by itself.
+- OAuth project restriction: on the PostHog authorization screen under
+  **Organization & project access**, choose **Projects** and select only the
+  Weft project. Requests for other projects then return 403. If Weft is the only
+  project in the org, this is already equivalent; still pin the URL.
+
+In CLI mode PostHog exposes a single `exec` tool with commands like `tools`,
+`search <regex>`, `info <tool>` and `schema <tool> <field>`; use it with the
+read-only URL and always keep the target project on Weft.
+
+## Read-only behavior
+
+Use only read/query/list/get tools for the Weft project: run HogQL/SQL
+queries, read events, trends, funnels, insights, logs, errors.
+
+**Never** use PostHog MCP to create, update, delete, or change anything:
+feature flags, experiments, surveys, dashboards, insights, cohorts, persons,
+annotations, alerts, subscriptions, project settings, or data. Never write
+events. Never export PII.
+
+If the MCP exposes write tools, they must be excluded from Hermes' PostHog tool
+allowlist. If a task seems to need a write, open a `needs-human` issue instead.
+
+## Working queries
+
+- Always pass an explicit UTC date range and a reasonable row limit.
+- Confirm exact event names with the operator or the existing Weft project
+  before assuming: signup, activation, `$pageview`, page views, etc.
+- Useful measurements:
+  - signups in trailing 30 days and this month vs previous
+  - sessions / pageviews by `$referrer` / UTM (`utm_source=x`)
+  - landing-page views → signup conversion
+  - funnel drop-off: pageview → signup → activation
+  - top pages and top events from X
+- Prefer aggregate counts and rates. Do not pull emails, names, IPs, session
+  recordings, or individual person paths into public artifacts.
+- Record the project ID, query, date range, and result in the private ledger. If
+  a number is published, cite the project and date range; never invent or
+  estimate a missing number.
+
+## Error handling
+
+- If PostHog MCP is unavailable, unauthorized, or returns an error, say so and
+  continue without the data; never guess.
+- If the Weft project cannot be identified, stop and ask the operator for the
+  project name/ID. Do not fall back to an organization-wide view.

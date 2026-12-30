@@ -15,9 +15,11 @@ metadata:
 
 Use PostHog through the **PostHog MCP** server:
 `https://mcp.posthog.com/mcp` (authenticate as the operator/read-only where
-possible; otherwise expose only read/query tools in Hermes). Never write
-dashboards, feature flags, events, cohorts, or project settings from this skill.
-Never commit the PostHog key or raw user data.
+possible; otherwise expose only read/query tools in Hermes). Follow
+`weft-posthog`: **every query must be scoped to the Weft project only** —
+never query other projects or organization-wide logs. Never write dashboards,
+feature flags, events, cohorts, or project settings from this skill. Never
+commit the PostHog key or raw user data.
 
 ## Goal and scoreboard
 
