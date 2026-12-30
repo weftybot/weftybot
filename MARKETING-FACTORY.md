@@ -68,6 +68,10 @@ The factory's state is in GitHub labels; private metrics stay in the host ledger
 - **Analyst** (daily/weekly): pull PostHog, Search Console and X analytics;
   update `measuring`; label outcomes `keep` or `kill`; write dated lessons into
   the skills.
+- **Dreamer** (daily when idle; not during `stop-all`): use Hermes memory,
+  session history, issues, Search Console, PostHog aggregates and X observations
+  to connect patterns and propose up to 3 new ideas -> `signal` issues. Dreams
+  never post directly and never bypass the review flow.
 
 The reviewer must not be the same work session that wrote the draft: nobody
 passes their own work. The publisher reads back every published post.

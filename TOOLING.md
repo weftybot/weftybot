@@ -16,6 +16,7 @@ What WeftyBot uses, and what it deliberately does not.
 | [`weft-weekly-review`](skills/growth/weft-weekly-review/SKILL.md) | Weekly review, lessons, skill updates |
 | [`weft-learning-loop`](skills/growth/weft-learning-loop/SKILL.md) | Diagnose results, run experiments, rewrite skills with dated lessons |
 | [`weft-search-console`](skills/growth/weft-search-console/SKILL.md) | Read-only Search Console SEO signals and content/landing-page issues |
+| [`weft-dreaming`](skills/growth/weft-dreaming/SKILL.md) | Bounded idle reflection over memories, results and patterns |
 | [`weft-marketing-factory`](skills/factory/weft-marketing-factory/SKILL.md) | Run marketing work through the GitHub label state machine |
 | [`weft-factory-watch`](skills/factory/weft-factory-watch/SKILL.md) | Detect stuck PRs in `Weftsh/weft` and `Weftsh/mill`, open issues |
 | [`weft-public-issues`](skills/factory/weft-public-issues/SKILL.md) | Safe, evidence-backed public issue templates and rules |
