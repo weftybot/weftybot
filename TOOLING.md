@@ -14,6 +14,8 @@ What WeftyBot uses, and what it deliberately does not.
 | [`weft-marketing-experiments`](skills/growth/weft-marketing-experiments/SKILL.md) | Landing-page and marketplace experiments via issues |
 | [`weft-weekly-review`](skills/growth/weft-weekly-review/SKILL.md) | Weekly review, lessons, skill updates |
 | [`weft-learning-loop`](skills/growth/weft-learning-loop/SKILL.md) | Diagnose results, run experiments, rewrite skills with dated lessons |
+| [`weft-search-console`](skills/growth/weft-search-console/SKILL.md) | Read-only Search Console SEO signals and content/landing-page issues |
+| [`weft-marketing-factory`](skills/factory/weft-marketing-factory/SKILL.md) | Run marketing work through the GitHub label state machine |
 | [`weft-factory-watch`](skills/factory/weft-factory-watch/SKILL.md) | Detect stuck PRs in `Weftsh/weft` and `Weftsh/mill`, open issues |
 | [`weft-public-issues`](skills/factory/weft-public-issues/SKILL.md) | Safe, evidence-backed public issue templates and rules |
 
@@ -37,6 +39,11 @@ APIs.
 - **PostHog MCP — required.** Server URL `https://mcp.posthog.com/mcp`; use a
   read-only/scoped PostHog credential or OAuth approved by the operator. Expose
   only read/query tools where possible. No PostHog writes from WeftyBot.
+- **Google Search Console MCP — read-only.** The experimental Google endpoint
+  `https://searchconsole.googleapis.com/mcp` is undocumented and reported to be
+  temporary/taken down; prefer the official Search Console API with a
+  read-only service account and a reviewed local MCP (`webmasters.readonly`).
+  No Search Console writes.
 - **GitHub — use `gh` CLI, not an MCP.** `weftybot` is authenticated with `gh`;
   public issue creation only, own repo full control.
 - **X — no MCP.** Browser automation through the persistent Chromium profile.

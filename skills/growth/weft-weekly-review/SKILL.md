@@ -23,6 +23,8 @@ Gather in the same session:
 
 - Signups from PostHog, total and X-attributed; target: 10/month
 - X-attributed sessions, landing-page conversion, best/worst posts
+- Search Console clicks, impressions, CTR, top gaining/losing queries and pages
+  (read-only; see `weft-search-console`)
 - X impressions, profile clicks, link clicks, followers (from X analytics UI)
 - Content output: original posts, replies, media coverage
 - Experiments and issues opened; what the mill shipped

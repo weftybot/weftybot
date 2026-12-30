@@ -52,9 +52,12 @@ Read the funnel in order; fix the earliest broken stage before tweaking later
 ones:
 
 1. **Impressions / reach** — are posts being seen? Is the account active, are
-   replies being found, are hooks stopping scroll?
-2. **Profile / link clicks** — do people care enough to click through?
-3. **Site sessions from X** — does the landing page load and match the post?
+   replies being found, are hooks stopping scroll? For organic search, are
+   Search Console impressions/CTR growing?
+2. **Profile / link clicks** — do people care enough to click through? For
+   search, are high-impression pages converting to clicks?
+3. **Site sessions from X / search** — does the landing page load and match the
+   post/query?
 4. **Signups** — does the page convert? Is the signup event tracked?
 5. **Activation** — do signups actually use Weft?
 
