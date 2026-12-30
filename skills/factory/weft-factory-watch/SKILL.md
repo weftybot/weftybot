@@ -20,14 +20,33 @@ never comment on PRs, push, merge, deploy, or change labels on Weftsh repos.
 GitHub is the source of truth. Do not look at local mill processes, logs, or
 credentials; mill liveness is inferred from GitHub PR/issue activity.
 
+## The mill's label flow (from Weftsh/software-factory)
+
+Issues: `needs-check` → `agent-ready` → `building` (until its PR closes).
+PRs: `needs-qa` → `needs-review` → `review-pass` → merge.
+Fix loop: `needs-fix`; planning: `needs-plan`, `needs-design`.
+Waiting: `needs-human`; priority: `urgent`; pause: `hold`; stop: `stop-all`.
+
 ## What counts as stuck
 
-Default: an open PR in `Weftsh/weft` or `Weftsh/mill` older than the configured
-threshold (start at **6 hours** unless the operator changes it) that is not
-merged and is not marked `hold`, `needs-human`, `needs-lundin`, or `stop-all`.
+From the software-factory scoreboard/coordinator and the operator's rule:
+
+- An open PR in `Weftsh/weft` or `Weftsh/mill` older than the configured
+  threshold (start at **6 hours** unless the operator changes it) that is not
+  merged and is not marked `hold`, `needs-human`, `needs-lundin`, or `stop-all`.
+- An open issue labeled `building` for more than **6 hours with no PR**.
+- A PR stuck in `needs-fix` after **three hours or two BLOCK verdicts** — the
+  factory itself says the fixer should change approach at that point.
+- A PR that has gone through **four review/fix rounds** — the factory sends it
+  back to the planner.
+- No `eyes`/claim reaction or no progress after the coordinator's claim windows
+  (about 20–45 minutes) — a start may have been lost.
+- A failed newest CI/deploy run on `main`, or an open issue labeled `stop-all`.
+- An open PR to main with no stage label — the coordinator should have labeled
+  it.
 
 Respect intentional gates:
-- `hold` draft/PR: leave it alone.
+- `hold`: leave it alone.
 - `needs-human` / `needs-lundin`: do not nag; it is waiting on a person.
 - `stop-all`: report the condition once if it is blocking the factory, then stop.
 
@@ -47,10 +66,13 @@ probably not stuck yet.
    open duplicates. Use `gh issue list -R Weftsh/mill --state open --search`.
 5. Open one public issue in `Weftsh/mill` using the `weft-public-issues`
    template. Include:
-   - PR link, title, author, age, labels, current state
-   - last meaningful activity and what seems blocked
+   - PR link, title, author, age, labels, current state, missing claim/eyes
+     reaction if relevant
+   - last meaningful activity and what seems blocked (label stage, conflicts,
+     red CI, review loops)
    - comparable closed PR(s) and the action that unblocked them
-   - a concrete recommended next step for the mill
+   - a concrete recommended next step for the mill (e.g. re-label, send to
+     fixer/planner, resolve conflict, retry lost start)
    - suggested label(s) in the body (`needs-check` / `agent-ready` / etc.) —
      WeftyBot may lack label permission, so do not fail if labels cannot be set.
 6. Record the PR and issue URL in the private ledger; re-check later to see

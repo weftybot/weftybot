@@ -26,8 +26,14 @@ Find, verify and publish content without inventing anything.
 
 ## Changelog posts
 
-1. Find merged user-facing PRs since the last changelog post. Verify the change
-   is merged **and** actually live/shipped before calling it shipped.
+The factory says “nobody writes the changelog but the release”: PRs carry a
+changelog line in the commit message, and the Releaser collects them. Do not
+invent a separate changelog from individual PR titles.
+
+1. Find the latest shipped release/changelog from `Weftsh/weft` (releases,
+   changelog page, or live site) and the merged PRs it covers. Verify the
+   change is both merged **and** actually live/shipped before calling it
+   shipped; merged is not live.
 2. Skip internal-only, security-sensitive, or unannounced work; when unsure, ask
    the operator or skip.
 3. Write a short post in `weft-brand-voice`: what changed, why it matters, a

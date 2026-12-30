@@ -60,6 +60,14 @@ Concrete action for the mill/human, small enough to act on.
 WeftyBot may not be able to apply labels)
 ```
 
+## Entry into the factory
+
+The software-factory flow shows issues from people entering at `needs-check`
+(before `agent-ready`). WeftyBot currently cannot add labels on Weftsh repos, so
+its issue body should say `Suggested label: needs-check` (or the appropriate
+stage). Confirm with the operator/mill that new issues get that label; if not,
+they will sit unlabeled.
+
 ## Categories and rules
 
 - **Complaint found online:** summarize publicly posted feedback neutrally;
