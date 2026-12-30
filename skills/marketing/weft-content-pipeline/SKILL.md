@@ -58,4 +58,6 @@ invent a separate changelog from individual PR titles.
 
 Every original post gets media whenever possible. Keep text tight, avoid
 threads unless the idea needs them. Measure results weekly in
-`weft-growth-analytics`.
+`weft-growth-analytics`. When a format, hook, or topic is not working, follow
+`weft-learning-loop`: diagnose, change one variable, measure, and write the
+dated lesson into the relevant skill.

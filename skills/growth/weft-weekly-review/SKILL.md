@@ -8,13 +8,14 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [marketing, review, ledger, learning]
-    related_skills: [weft-growth-analytics, weft-content-pipeline, weft-marketing-experiments]
+    related_skills: [weft-growth-analytics, weft-content-pipeline, weft-marketing-experiments, weft-learning-loop]
 ---
 
 # Weft Weekly Review
 
 Run once a week (and a lighter daily check if configured). The goal is to get
-better on purpose, not to produce activity reports.
+better on purpose, not to produce activity reports. Follow `weft-learning-loop`
+for the diagnosis, experiment, and skill-update protocol.
 
 ## Scorecard
 
@@ -33,7 +34,10 @@ Gather in the same session:
 2. Which claims/hooks/visuals worked? Which looked like generic AI slop?
 3. What did we learn about audience or competitors?
 4. What one change will we test next week?
-5. Did any mistake happen? Write a dated lesson into the relevant skill so
+5. Which skill(s) did we update this week with a dated, evidence-backed lesson?
+6. Are we on pace for the monthly goal? If not, what is the earliest broken
+   funnel stage and what is the new bet?
+7. Did any mistake happen? Write a dated lesson into the relevant skill so
    future sessions inherit it.
 
 ## Outputs
