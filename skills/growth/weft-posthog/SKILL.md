@@ -21,8 +21,15 @@ PostHog is connected through `https://mcp.posthog.com/mcp` with OAuth.
 PostHog may contain other projects, other apps, and unrelated logs. Never query
 or report them.
 
-- The Weft project ID is stored on the host as `POSTHOG_WEFT_PROJECT_ID` (or in
-  the host-only config `~/.hermes/weft-posthog.json`). Read it from there.
+- Known Weft PostHog project: **AdminRemix**, project ID **729694**; the only
+  log source is `service.name=weft-control-plane`, `product=weft`.
+- The project ID is stored on the host in `~/.hermes/weft-posthog.json` and sent
+  on every MCP request as `x-posthog-project-id: 729694`; the MCP config also
+  sends `x-posthog-read-only: true`. Do not remove those headers.
+- For PostHog Logs always filter to `service.name=weft-control-plane` /
+  `product=weft`. For product analytics events, confirm the event property
+  (`$host`, site/project) is Weft (`weft.sh` / Weft product); exclude unrelated
+  apps if present.
 - **Every** query must be scoped to that project ID. If the tool takes a
   `project_id`/project argument, pass the Weft ID explicitly. If a tool or SQL
   query cannot be scoped, stop and ask the operator — do not run an org-wide
