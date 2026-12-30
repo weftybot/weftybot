@@ -41,9 +41,10 @@ Rules:
 
 ## Work loop
 
-1. **Signal scout:** find a real signal (Search Console, PostHog, X, release
-   notes, competitor news). Open a `signal` issue with source links and what it
-   suggests. No speculation without evidence.
+1. **Signal scout:** find a real signal (Search Console, PostHog, open/closed
+   Weft issues and PRs via `weft-issue-intel`, X, release notes, competitor
+   news). Open a `signal` issue with source links and what it suggests. No
+   speculation without evidence.
 2. **Strategist/coordinator:** triage signals, prioritize, write a short brief
    (audience, message, format, metric, sample/stop rule), set `needs-brief` then
    `needs-copy` or `needs-experiment`. Keep WIP small; stuck work before new.

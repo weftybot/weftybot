@@ -28,6 +28,8 @@ Gather in the same session:
 - X impressions, profile clicks, link clicks, followers (from X analytics UI)
 - Content output: original posts, replies, media coverage
 - Experiments and issues opened; what the mill shipped
+- Issue intel themes: what users are asking/complaining about; recently closed
+  work worth talking about
 - Factory watch: stuck PRs found, issues opened, response time
 
 ## Review questions

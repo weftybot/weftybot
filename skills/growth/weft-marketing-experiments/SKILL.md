@@ -19,7 +19,8 @@ edits the site, signs up for paid services, or spends money.
 ## Landing pages
 
 - Form a hypothesis: audience, pain, promise, page idea, expected signup lift,
-  success metric.
+  success metric. Base it on a repeated signal or a deliberate small test — never
+  on one person's comment alone.
 - Before proposing, check existing pages/issues to avoid duplicates.
 - Open one issue in `Weftsh/weft` with hypothesis, copy direction, references,
   media/assets if useful, measurement plan (PostHog event/UTM), and stop rule.

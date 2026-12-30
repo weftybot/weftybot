@@ -22,7 +22,9 @@ Find, verify and publish content without inventing anything.
 - Public X conversations (browser search) about Vercel bills, migrating off
   Vercel/Netlify/Railway/Render/Fly.io/Heroku, self-hosting, preview deploys, or
   Weft.
-- Public issues in `Weftsh/weft` and `Weftsh/mill`, and WeftyBot's own ledger.
+- Public issues and PRs in `Weftsh/weft` and `Weftsh/mill`, read through
+  `weft-issue-intel` — open bugs/requests and recently closed/merged work.
+- WeftyBot's own ledger and current X/search conversations.
 
 ## Changelog posts
 

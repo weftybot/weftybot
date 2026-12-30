@@ -73,7 +73,8 @@ original. Look for patterns, not one-off bangers.
   where possible. Never conclude from one post.
 - Use enough data: for landing pages use the operator-approved threshold
   (default 14 days / 200 sessions); for posts compare against a rolling baseline
-  over at least 5–10 posts.
+  over at least 5–10 posts. One person's post/comment is never a trend — wait
+  for repeated independent signals (default ≥3) or a sustained metric.
 - Record: hypothesis, dates, sample, result, decision (`keep`, `iterate`,
   `kill`). Put the sanitized version in the public ledger.
 - Repeat winners; stop losers quickly; don’t keep “trying harder” on a dead

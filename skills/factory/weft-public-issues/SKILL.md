@@ -70,9 +70,11 @@ they will sit unlabeled.
 
 ## Categories and rules
 
-- **Complaint found online:** summarize publicly posted feedback neutrally;
-  link the post; never pile on or expose identity beyond the public handle;
-  group duplicates.
+- **Complaint found online:** do not open an issue for one person's complaint.
+  Reply helpfully if appropriate, log it, and wait for a trend across multiple
+  independent public sources/dates (default ≥3) before opening a product issue.
+  Summarize neutral public feedback, link posts, never pile on or expose
+  identity beyond the public handle; group duplicates.
 - **Marketing idea:** one idea per issue; state hypothesis + metric + how we
   would measure in PostHog; do not promise results.
 - **Landing page:** new page hypothesis or retirement proposal with metric

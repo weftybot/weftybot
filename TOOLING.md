@@ -10,6 +10,7 @@ What WeftyBot uses, and what it deliberately does not.
 | [`x-weftybot-browser`](skills/marketing/x-weftybot-browser/SKILL.md) | Post, reply, search on X through the logged-in browser |
 | [`weft-media-studio`](skills/creative/weft-media-studio/SKILL.md) | Zero-budget images, screenshots, GIFs, clips |
 | [`weft-content-pipeline`](skills/marketing/weft-content-pipeline/SKILL.md) | Changelog posts, competitor replies, content mix |
+| [`weft-issue-intel`](skills/marketing/weft-issue-intel/SKILL.md) | Read open/closed Weft issues and PRs for reply/content context |
 | [`weft-growth-analytics`](skills/growth/weft-growth-analytics/SKILL.md) | PostHog queries, UTM attribution, weekly scorecard |
 | [`weft-marketing-experiments`](skills/growth/weft-marketing-experiments/SKILL.md) | Landing-page and marketplace experiments via issues |
 | [`weft-weekly-review`](skills/growth/weft-weekly-review/SKILL.md) | Weekly review, lessons, skill updates |

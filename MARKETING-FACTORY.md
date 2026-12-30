@@ -47,8 +47,10 @@ Each routine is a Hermes cron session with a bounded job and no unbounded loops.
 The factory's state is in GitHub labels; private metrics stay in the host ledger.
 
 - **Signal scout** (daily): search console queries, PostHog trends, X
-  conversations, changelog/releases, competitor news, and its own analytics ->
-  `signal` issues in this repo. No signal without a source link.
+  conversations, changelog/releases, **open and recently closed Weft issues/PRs**
+  (`weft-issue-intel`), competitor news, and its own analytics -> `signal`
+  issues in this repo. No signal without a source link. PostHog user feedback is
+  already turned into mill issues; don't duplicate that loop.
 - **Strategist / coordinator** (daily + when items stall): triage `signal`
   issues, pick the best bets, write briefs (`needs-brief` -> `needs-copy`),
   prioritize, keep WIP small, and restart work whose start was lost. Stuck work
@@ -83,6 +85,10 @@ passes their own work. The publisher reads back every published post.
   challenge; respect pacing limits.
 - **Human gate:** accounts, ToS, legal/security, spending (always $0) go to the
   operator via `needs-human`.
+- **Trend gate:** one person is a data point, not a trend. Answer the individual,
+  log the signal, and act only when the theme recurs across multiple independent
+  sources/dates (default ≥3) or a metric sustains it. Safety/security/legal
+  still escalate immediately.
 
 ## Search Console (SEO)
 
