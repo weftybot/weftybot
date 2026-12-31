@@ -45,6 +45,10 @@ or signups are not moving.
   is not working.
 - **Monthly:** review the goal (10 signups/month), kill/keep decisions, and
   whether the overall strategy should change.
+- **Portfolio guard — say no:** if the goal is behind pace, narrow before
+  expanding. Do not start a net-new channel, format, tool or experiment until
+  current bets are measured and the previous one has a keep/kill result. Every
+  proposed idea must name its path to 10 signups/month; otherwise reject it.
 - **Idle/dreaming:** bounded daily `weft-dreaming` session turns memory, history
   and observed patterns into at most 3 `signal` ideas; they still go through the
   normal factory review before anything is published.

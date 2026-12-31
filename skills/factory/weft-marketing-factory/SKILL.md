@@ -63,6 +63,16 @@ Rules:
    `measuring`, decide `keep`/`kill` using the agreed sample threshold, and
    write a dated lesson via `weft-learning-loop`.
 
+## Goal discipline
+
+- Every item names its signup path: audience → reachable channel → hook/asset →
+  landing page → signup (or measured step toward it).
+- Default answer to a new idea is **no** unless it clears the goal gate and
+  evidence/trend rule. No vanity-metric work, no new channel while the current
+  one is unmeasured, no product features without repeated user evidence.
+- If behind the 10-signups/month pace, narrow to the best measured bets instead
+  of adding more bets. “Kill” and “not now” are valid outcomes.
+
 ## Control and safety
 
 - On any open issue `stop-all` -> stop all autonomous marketing work until it is

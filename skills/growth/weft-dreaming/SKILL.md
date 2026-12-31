@@ -42,13 +42,39 @@ ideas. It is not free-form rambling and it never bypasses the factory.
 - What would teach us the most for $0?
 - What killed idea deserves a second look only if there is new evidence?
 
+## Goal gate — knowing how to say no
+
+Every idea must answer **“How does this get us closer to 10 X-attributed signups
+per month?”** in one sentence. The chain must be concrete:
+
+`target audience → reachable channel → hook/asset → landing page → signup (or
+measured step toward it)`
+
+Say **no** by default (do not open an issue, or mark it `kill`/put only in host
+notes) when:
+
+- the idea has no plausible path to qualified traffic or signups;
+- it is a vanity metric (followers, likes, impressions alone) or a brand
+  distraction;
+- it needs a new channel/account/tool before the current channel is measured;
+- it needs spending, paid ads, sponsorships, giveaways or engagement pods;
+- it is a redesign/rebrand/side quest with no signup hypothesis;
+- it requires a product feature with no repeated user evidence or clear
+  signup impact;
+- it cannot be measured with existing PostHog/UTM/GSC data;
+- it repeats a killed idea without new evidence.
+
+A small number of strong, measurable bets beats a large pile of ideas. “Not
+now / no” is a valid, logged outcome.
+
 ## Output
 
 - At most **3** concrete ideas per session; write them down before judging.
-- Score each: audience fit, evidence/trend (not one person), originality,
-  feasibility with $0, and how we would measure it.
-- Turn the best into `signal` issues in `weftybot/weftybot`; the normal factory
-  flow (brief → copy → media → review → publish) still applies.
+- For each idea, record: audience, signup path, evidence/trend (not one person),
+  expected metric, effort, $0 feasibility, and the kill/keep review date.
+- Turn only the goal-aligned best bets into `signal` issues in
+  `weftybot/weftybot`; the normal factory flow (brief → copy → media → review →
+  publish) still applies.
 - Never post directly from a dream. Never change hard guardrails or spend money.
 - If an idea repeats a `kill` item, require new evidence before resurfacing it.
 - Save useful insights as memories or dated lessons, not as public essays.
