@@ -20,6 +20,18 @@ never comment on PRs, push, merge, deploy, or change labels on Weftsh repos.
 GitHub is the source of truth. Do not look at local mill processes, logs, or
 credentials; mill liveness is inferred from GitHub PR/issue activity.
 
+## Pause awareness
+
+Before raising stuck PRs:
+
+1. If an open issue labeled `stop-all` exists in `Weftsh/weft` or
+   `Weftsh/mill`, the factory is intentionally stopped — do nothing.
+2. Check the host flag `~/.hermes/weftybot/FACTORY_PAUSED`. If present, the
+   operator has paused the factory — do nothing and stay quiet.
+
+Do not open stuck-PR issues while the factory is intentionally paused; resume
+only after the pause flag/issue is gone.
+
 ## The mill's label flow (from Weftsh/software-factory)
 
 Issues: `needs-check` → `agent-ready` → `building` (until its PR closes).
