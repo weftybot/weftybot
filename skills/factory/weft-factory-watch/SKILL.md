@@ -13,9 +13,10 @@ metadata:
 
 # Weft Factory Watch
 
-Monitor GitHub PR activity in **`Weftsh/weft` and `Weftsh/mill`** and open
-evidence-backed issues in `Weftsh/mill` when something is stuck. **Issue-only:**
-never comment on PRs, push, merge, deploy, or change labels on Weftsh repos.
+Monitor GitHub PR activity in **`Weftsh/weft` only** (do not watch `Weftsh/mill`
+PRs yet) and open evidence-backed issues in `Weftsh/mill` when something is
+stuck. **Issue-only:** never comment on PRs, push, merge, deploy, or change
+labels on Weftsh repos.
 
 GitHub is the source of truth. Do not look at local mill processes, logs, or
 credentials; mill liveness is inferred from GitHub PR/issue activity.
@@ -43,7 +44,7 @@ Waiting: `needs-human`; priority: `urgent`; pause: `hold`; stop: `stop-all`.
 
 From the software-factory scoreboard/coordinator and the operator's rule:
 
-- An open PR in `Weftsh/weft` or `Weftsh/mill` older than the configured
+- An open PR in `Weftsh/weft` older than the configured
   threshold (start at **6 hours** unless the operator changes it) that is not
   merged and is not marked `hold`, `needs-human`, `needs-lundin`, or `stop-all`.
 - An open issue labeled `building` for more than **6 hours with no PR**.
@@ -67,8 +68,9 @@ probably not stuck yet.
 
 ## Procedure
 
-1. List open PRs in both `Weftsh/weft` and `Weftsh/mill` with age, labels,
-   draft state, latest commit/review/comment time, and checks.
+1. List open PRs in `Weftsh/weft` with age, labels,
+   draft state, latest commit/review/comment time, and checks. Do not watch
+   `Weftsh/mill` PRs yet.
 2. For each candidate, read the PR timeline/comments/reviews via `gh` (do not
    trust a summary written by an agent; read the actual events).
 3. Look for a **closed PR in the same repo** with a similar title, label, stage,

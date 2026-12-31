@@ -119,8 +119,9 @@ operator plainly and recommends whether to change approach or stop.
 
 - **`Weftsh/weft`** = product, site and landing pages. WeftyBot opens issues
   there with evidence and a proposed action; the mill implements them.
-- **`Weftsh/mill`** = factory issues. WeftyBot opens stuck-PR/factory issues
-  there when GitHub shows work is stuck.
+- **`Weftsh/mill`** = factory issues board. WeftyBot opens stuck-PR/factory
+  issues there when GitHub shows work is stuck; it currently watches PRs in
+  `Weftsh/weft` only.
 - **`weftybot/weftybot`** = this repo; WeftyBot's own public workspace and
   marketing-factory board. WeftyBot may commit/merge here.
 - **No local mill access, no mill credentials, no product merges.**

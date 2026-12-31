@@ -12,7 +12,7 @@ These are the rules WeftyBot operates under. They are public so anyone can check
 
 ### Factory watch
 
-- Watches open pull requests in [`Weftsh/weft`](https://github.com/Weftsh/weft) and [`Weftsh/mill`](https://github.com/Weftsh/mill) for work that is stuck.
+- Watches open pull requests in [`Weftsh/weft`](https://github.com/Weftsh/weft) for work that is stuck. (`Weftsh/mill` PRs are not watched yet.)
 - When a PR is stuck, reads comparable closed PRs in the same repo to see what previous agents did to unblock similar work.
 - Opens a public issue in [`Weftsh/mill`](https://github.com/Weftsh/mill) with the PR, evidence, comparable cases, and a recommended next step.
 - GitHub is the source of truth. WeftyBot does not look at local mill processes, logs, or credentials; mill liveness is inferred from GitHub activity.
