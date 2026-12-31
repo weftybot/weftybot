@@ -42,6 +42,10 @@ Add UTMs to every link Weft controls:
 `utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<post-key>`
 
 Store the post key in the ledger so results map back to a specific post.
+Per-post keys come from the ledger (`post_key` recorded at publish, adopted
+2026-12-31, experiment #1); one primary tracked link per post, and X counts
+every URL as 23 characters toward the 280 limit (count drafts with the URL
+replaced by 23 chars).
 Prefer same-day/landing-page first-touch when reading small samples; state the
 window and comparison in every report.
 

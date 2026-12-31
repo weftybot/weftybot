@@ -30,12 +30,25 @@ setup; `xurl` is not used.
 ## Posting
 
 1. Compose copy using `weft-brand-voice`.
-2. Attach media generated with `weft-media-studio` whenever possible.
-3. Enter text in the composer, verify the visible text and media thumbnail, then
+2. **Append UTMs to every `weft.sh` link** Weft/WeftyBot controls on X (posts,
+   replies, bio, pinned post), adopting the rule from experiment #1 (2026-12-31):
+   `?utm_source=x&utm_medium=social&utm_campaign=<campaign>&utm_content=<post-key>`
+   — `?` when the URL has no query string, `&` when it does; lowercase
+   kebab-case values, no spaces. Tag only `weft.sh` links — not `app.weft.sh`,
+   GitHub, or third-party links. One primary tracked link per post.
+   Post keys: originals `YYYY-MM-DD-<slug>-NN` (same stem as the media file),
+   replies `reply-YYYY-MM-DD-<slug>-NN`, bio link campaign `profile` content
+   `bio` (static URL, credited to profile only), pinned post
+   `pinned-YYYY-MM-DD-<slug>`.
+   X counts every URL as 23 characters toward the 280 limit — count drafts with
+   the URL replaced by 23 chars.
+3. Attach media generated with `weft-media-studio` whenever possible.
+4. Enter text in the composer, verify the visible text and media thumbnail, then
    publish.
-4. **Read back** the published post: open the permalink, confirm author is
-   @Weftybot, text matches, media is attached, and record the URL in the ledger.
-5. Never delete a post unless the operator asks or a clear policy/legal reason
+5. **Read back** the published post: open the permalink, confirm author is
+   @Weftybot, text matches, the URL still carries its full query string, media
+   is attached, and record the URL in the ledger.
+6. Never delete a post unless the operator asks or a clear policy/legal reason
    exists; record the reason if removed.
 
 ## Replies, quotes, search
@@ -64,6 +77,10 @@ Append every action to the private run ledger (and a sanitized public summary
 where appropriate):
 
 `timestamp | action | target URL | text hash | media | result | read-back URL`
+
+Each publish entry also records `post_key`, `campaign`, `destination_url` and
+`tracked_url` (adopted 2026-12-31, experiment #1) so PostHog attribution maps
+back to a specific post.
 
 The ledger lives on the host and must not contain cookies, session tokens, or
 personal data.
