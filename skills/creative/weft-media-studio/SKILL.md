@@ -50,6 +50,17 @@ APIs**. Use HTML/CSS/SVG templates, Chromium screenshots, and ffmpeg.
    file size, and that no private data is visible.
 6. Save to the media output folder and attach via `x-weftybot-browser`.
 
+## Host tooling (this droplet)
+
+- No system Playwright or brand fonts installed. Render with headless Chromium at
+  `/home/hermes/.hermes/tools/chromium-1254/chrome-linux64/chrome` via
+  `~/.hermes/cache/scratch/chrome-wrapper.sh` (sets `LD_LIBRARY_PATH`):
+  `chrome-wrapper.sh --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1600,900 --virtual-time-budget=4000 --screenshot=out.png file:///abs/path/index.html`.
+- Fetch Schibsted Grotesk / Newsreader woff2 per asset from Google Fonts CSS
+  (Chrome UA, keep the `U+0000-00FF` latin files) into `media/<issue>/fonts/`
+  and write a local `fonts.css` with `@font-face`.
+- ffmpeg: `~/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg`.
+
 ## Video recipes (zero budget)
 
 - Terminal/demo clip: screen-record or animate HTML frames, render PNG frames,
