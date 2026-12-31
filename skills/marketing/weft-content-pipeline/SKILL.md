@@ -33,9 +33,19 @@ leaving/moving off Vercel, self-hosting, preview deploys, MCP servers) — not
 engagement-bait or unrelated mega-viral posts. Use only the logged-in X browser
 search (no paid API).
 
+- **Find the self-hosting/dev educators:** look for recurring influencers and
+  creators who teach non-technical people how to self-host or move off SaaS —
+  beginner homelab/self-host explainers, "leave Vercel/SaaS" walkthroughs,
+  plain-language deployment tutorials, AI-coding-for-non-devs. Maintain a
+  host-side watchlist in `~/.hermes/weftybot/x-selfhost-creators.jsonl`:
+  public handle, what they teach, format/series, audience, and one concrete
+  thing Weft should learn or adapt. Revisit and update existing entries instead
+  of starting fresh; add at most 5 new creators per study. Public posts only,
+  no DMs/follows/engagement pods.
 - Look for **formats and hooks**, not copyable text: cost tables, screenshots,
   before/after, one-line confessions, teardown lists, question hooks, demo clips,
-  comparison charts, quote-tweet reactions.
+  comparison charts, quote-tweet reactions, plain-language explainers with one
+  clear win.
 - Record 5–8 examples per daily study in the host file
   `~/.hermes/weftybot/x-viral-notes.jsonl` (compact JSON lines): date, public
   post URL, topic, visible metrics relative to account size, format, hook,
@@ -43,8 +53,14 @@ search (no paid API).
   Weft facts only.
 - **Pattern threshold:** the same format/hook/theme needs ≥3 independent
   posts/authors (or sustained engagement) before opening a `signal` issue or
-  changing the mix. A single post stays in the notes as a possible reply
-  opportunity — one person is not a trend.
+  changing the mix. One creator or one post is not a trend; a single post or
+  creator lesson stays in the notes as a possible reply/experiment angle.
+  Strategy, schedule or landing-page changes need ≥3 independent creators or
+  sources, or sustained metrics.
+- **Learn, don't clone:** absorb how educators make self-hosting feel safe and
+  doable (plain language, one clear win, honest limits, cost receipts, step
+  counts); rewrite in Weft's voice with original screenshots/data. Never reuse
+  their video, captions, screenshots or claims without verification/credit.
 - **No copying:** never paste another post's text, screenshots or numbers;
   recreate the format with original Weft data/media, credit sources, and verify
   every claim. No fake screenshots, fake metrics or impersonation.

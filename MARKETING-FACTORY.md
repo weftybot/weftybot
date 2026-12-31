@@ -57,9 +57,11 @@ The factory's state is in GitHub labels; private metrics stay in the host ledger
   prioritize, keep WIP small, and restart work whose start was lost. Stuck work
   goes before new work.
 - **Viral format scout** (daily): study high-performing public X posts in
-  Weft's topics, log formats/hooks/remix angles in `x-viral-notes.jsonl`, and
-  open a `signal` only when a pattern repeats across ≥3 independent posts. It
-  never posts, copies text verbatim, or treats one viral post as a trend.
+  Weft's topics and track self-hosting/dev influencers who teach non-technical
+  audiences. Log formats/hooks/remix angles in `x-viral-notes.jsonl` and
+  creators/lessons in `x-selfhost-creators.jsonl`; open a `signal` only when a
+  pattern repeats across ≥3 independent posts/creators. It never posts, DMs,
+  copies text verbatim, or treats one viral post/creator as a trend.
 - **Creator** (daily): write `needs-copy` items using `weft-brand-voice`; send
   `needs-media` when a visual is needed. May use viral-format notes for
   original, verified remixes; quote-tweet drafts go through normal review.
