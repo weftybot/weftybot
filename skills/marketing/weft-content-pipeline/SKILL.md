@@ -26,6 +26,39 @@ Find, verify and publish content without inventing anything.
   `weft-issue-intel` — open bugs/requests and recently closed/merged work.
 - WeftyBot's own ledger and current X/search conversations.
 
+## Viral format study (X)
+
+Study posts that are actually getting reach in Weft's topics (Vercel bills,
+leaving/moving off Vercel, self-hosting, preview deploys, MCP servers) — not
+engagement-bait or unrelated mega-viral posts. Use only the logged-in X browser
+search (no paid API).
+
+- Look for **formats and hooks**, not copyable text: cost tables, screenshots,
+  before/after, one-line confessions, teardown lists, question hooks, demo clips,
+  comparison charts, quote-tweet reactions.
+- Record 5–8 examples per daily study in the host file
+  `~/.hermes/weftybot/x-viral-notes.jsonl` (compact JSON lines): date, public
+  post URL, topic, visible metrics relative to account size, format, hook,
+  why it worked, and a **Weft-specific original remix angle** using verified
+  Weft facts only.
+- **Pattern threshold:** the same format/hook/theme needs ≥3 independent
+  posts/authors (or sustained engagement) before opening a `signal` issue or
+  changing the mix. A single post stays in the notes as a possible reply
+  opportunity — one person is not a trend.
+- **No copying:** never paste another post's text, screenshots or numbers;
+  recreate the format with original Weft data/media, credit sources, and verify
+  every claim. No fake screenshots, fake metrics or impersonation.
+- **No junk virality:** skip rage-bait, giveaways, engagement pods, politics,
+  attacks and vanity-only stunts. A format must fit the signup path
+  (audience → channel → hook/asset → landing page → signup or measured step).
+- **Quote tweets** only add verified value (a correction, comparison, real data
+  or build-in-public update), never dunking or pile-ons; no quoting small or
+  private accounts; the text should stand alone. Quote-tweet drafts go through
+  the normal factory review and are published by publisher, not by this study.
+- The daily study never posts, replies or quotes directly; x-engagement may use
+  notes for a genuine helpful reply, and quote/content drafts go through review.
+  If X shows a login/CAPTCHA/rate-limit challenge, record it and stop.
+
 ## Changelog posts
 
 The factory says “nobody writes the changelog but the release”: PRs carry a

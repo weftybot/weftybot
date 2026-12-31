@@ -56,8 +56,13 @@ The factory's state is in GitHub labels; private metrics stay in the host ledger
   issues, pick the best bets, write briefs (`needs-brief` -> `needs-copy`),
   prioritize, keep WIP small, and restart work whose start was lost. Stuck work
   goes before new work.
+- **Viral format scout** (daily): study high-performing public X posts in
+  Weft's topics, log formats/hooks/remix angles in `x-viral-notes.jsonl`, and
+  open a `signal` only when a pattern repeats across ≥3 independent posts. It
+  never posts, copies text verbatim, or treats one viral post as a trend.
 - **Creator** (daily): write `needs-copy` items using `weft-brand-voice`; send
-  `needs-media` when a visual is needed.
+  `needs-media` when a visual is needed. May use viral-format notes for
+  original, verified remixes; quote-tweet drafts go through normal review.
 - **Media maker** (daily): render brand assets with `weft-media-studio`; attach
   them to the issue and set `needs-review`.
 - **Reviewer** (when items reach `needs-review`): a separate session reviews
@@ -69,10 +74,10 @@ The factory's state is in GitHub labels; private metrics stay in the host ledger
 - **Analyst** (daily/weekly): pull PostHog, Search Console and X analytics;
   update `measuring`; label outcomes `keep` or `kill`; write dated lessons into
   the skills.
-- **Dreamer** (daily when idle; not during `stop-all`): use Hermes memory,
-  session history, issues, Search Console, PostHog aggregates and X observations
-  to connect patterns and propose up to 3 new ideas -> `signal` issues. Dreams
-  never post directly and never bypass the review flow.
+- **Dreamer** (daily when backlog permits; not during `stop-all`): use the
+  ledger, issues/PRs, recent outcomes and PostHog aggregates to connect patterns
+  and propose up to 3 goal-aligned ideas -> `signal` issues. Dreams never post
+  directly, spend, or bypass the review flow.
 
 The reviewer must not be the same work session that wrote the draft: nobody
 passes their own work. The publisher reads back every published post.

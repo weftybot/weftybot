@@ -87,6 +87,12 @@ APIs.
 - `x-engagement` runs four times daily (09:30, 12:30, 15:30, 18:30 ET) with a
   strict tool-call budget. Publisher still has three windows but only wakes when
   `ready-to-publish` exists.
+- `viral-scout` runs daily at 07:45 ET: studies high-performing public X posts
+  in Weft topics through the logged-in browser, appends compact observations to
+  `~/.hermes/weftybot/x-viral-notes.jsonl`, and opens a `signal` only for a
+  repeated pattern (≥3 independent posts/authors). It never posts or copies
+  text; quote tweets go through review. Gated by `stop-all`, the
+  `X_VIRAL_PAUSED` sentinel, and actionable signal backlog ≥3.
 - Token discipline (compact `--jq` output, capped web/PostHog calls, no
   `tool_describe`/`session_search`, stop when done) is in
   `weft-marketing-factory` and loaded by every routine.

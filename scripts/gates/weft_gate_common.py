@@ -209,6 +209,13 @@ def _gate(job: str) -> None:
         _emit(["weekly-review gate: RUN"])
     elif job == "x-engagement":
         _emit(["x-engagement gate: RUN"])
+    elif job == "viral-scout":
+        if pathlib.Path("/home/hermes/.hermes/weftybot/X_VIRAL_PAUSED").exists():
+            return
+        backlog = [i for i in issues if _actionable(i) and "signal" in i["labels"]]
+        if len(backlog) >= 3:
+            return
+        _emit([f"viral-scout gate: RUN (actionable signal backlog={len(backlog)})"])
     else:
         raise ValueError("unknown gate: " + job)
 

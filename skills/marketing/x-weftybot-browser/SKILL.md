@@ -60,6 +60,14 @@ setup; `xurl` is not used.
 - No unsolicited DMs, no mass follow/unfollow, no like/repost loops, no
   engagement farming, no arguing, no pile-ons.
 - Prefer one strong reply over many weak ones.
+- **Quote tweets:** publish only from a reviewed factory item (not directly from
+  x-engagement). Add verified value — a comparison, data, correction or real
+  build update — never dunking, pile-ons, or quoting small/private accounts;
+  keep the text standalone and attach a tracked link only if useful. Read back
+  and log like any post.
+- A daily viral-format study logs public examples in
+  `~/.hermes/weftybot/x-viral-notes.jsonl`; use only as inspiration for
+  original, verified Weft content — never copy text or assets.
 
 ## Pacing limits (conservative defaults)
 
