@@ -30,7 +30,18 @@ What WeftyBot uses, and what it deliberately does not.
 - `competitor-news-monitor` — watch named competitors for material news.
 - `social-media-content-calendar` — optional; campaign planning only.
 - `design-md` — optional; turns weft.sh brand tokens into a design spec.
-- `rss-feeds` and `reddit-reading` — free, no-key research sources.
+- `rss-feeds` — **installed**; zero-key RSS/Atom/JSON feeds (tested with
+  `https://vercel.com/blog/feed` and `https://hnrss.org/frontpage`).
+- `reddit-reading` — free skill, but Reddit’s anonymous `.rss` currently returns
+  404/429 from the droplet; needs free `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET`
+  (script app, no user login) before use. Do not retry it blindly.
+- `hyperframes` — **installed** optional creative skill: local HTML→MP4/WebM
+  motion graphics (Apache-2.0, no paid API). Host setup: Node 22 via nvm
+  (`/usr/local/bin/node` wrapper), ffmpeg 6.1.1, per-version managed
+  `chrome-headless-shell`, CLI 0.10.83. On the 1 vCPU / 2 GB droplet keep clips
+  short, pass `--workers 1` (auto workers can starve RAM), and never leave
+  `hyperframes preview` running (idle Chrome workers burn CPU). `hyperframes
+  doctor` still warns on low memory; swap covers short draft renders.
 - `email-inbox-triage` / `himalaya` — only if `wefty@weft.sh` mailbox access
   is wired for verification mail and replies.
 

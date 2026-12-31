@@ -59,10 +59,22 @@ APIs**. Use HTML/CSS/SVG templates, Chromium screenshots, and ffmpeg.
 - Fetch Schibsted Grotesk / Newsreader woff2 per asset from Google Fonts CSS
   (Chrome UA, keep the `U+0000-00FF` latin files) into `media/<issue>/fonts/`
   and write a local `fonts.css` with `@font-face`.
-- ffmpeg: `~/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg`.
+- ffmpeg: system `/usr/bin/ffmpeg` (6.1.1) installed; older tool at
+  `~/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg` also exists.
+- **HyperFrames** (installed 2026-12-31): local HTML→MP4/WebM renderer from the
+  Hermes `hyperframes` skill. Node 22 is on PATH via `/usr/local/bin/node`;
+  `hyperframes` CLI 0.10.83 and managed `chrome-headless-shell` are installed.
+  Keep renders short, use `--workers 1` (1 vCPU / 2 GB; doctor warns on low
+  memory), render `--quality draft` while iterating, and never leave
+  `hyperframes preview` running. Smoke test: 640×360 2s draft rendered in ~4s.
+  Use this for motion-graphics when a static image is not enough; static PNGs
+  remain the default.
 
 ## Video recipes (zero budget)
 
+- HyperFrames: `hyperframes init <dir> --non-interactive --skip-skills`, build an
+  HTML composition with brand tokens, then `hyperframes lint` and
+  `hyperframes render --workers 1 --quality draft --format mp4 --output out.mp4`.
 - Terminal/demo clip: screen-record or animate HTML frames, render PNG frames,
   encode with `ffmpeg -framerate 30 -i frame-%03d.png -c:v libx264 -pix_fmt yuv420p out.mp4`.
 - Stat card carousel: 3–5 frames, 2–3s each, subtle fade/pan, text large enough
