@@ -63,6 +63,20 @@ Rules:
    `measuring`, decide `keep`/`kill` using the agreed sample threshold, and
    write a dated lesson via `weft-learning-loop`.
 
+## Closing work items
+
+- `published` is **not** complete. The analyst moves published items to
+  `measuring` and records metrics against their tracked post/UTM key.
+- Measure for the agreed window (posts: 7-day early check and rolling baseline;
+  landing pages: 14 days or 200 sessions unless the operator agrees otherwise).
+- After the decision, comment the result and label exactly one of `keep` or
+  `kill`. Then close the issue (completed for keep; not planned for kill) so the
+  board reflects only live work. Close only after the metric window, not at
+  publish time.
+- If the sample is too small at the window, say so, extend once, and keep it in
+  `measuring`; do not quietly close or claim success.
+- Never delete issues or history; closed issues remain the public record.
+
 ## Goal discipline
 
 - Every item names its signup path: audience → reachable channel → hook/asset →
