@@ -84,8 +84,9 @@ APIs.
 - Seeded Hermes skills not used by WeftyBot were moved to
   `~/.hermes/skills-archive/` (restorable); only the 15 WeftyBot skills plus
   `github`, `hyperframes` and `rss-feeds` remain indexed.
-- `x-engagement` runs twice daily (09:30, 15:30 ET). Publisher still has three
-  windows but only wakes when `ready-to-publish` exists.
+- `x-engagement` runs four times daily (09:30, 12:30, 15:30, 18:30 ET) with a
+  strict tool-call budget. Publisher still has three windows but only wakes when
+  `ready-to-publish` exists.
 - Token discipline (compact `--jq` output, capped web/PostHog calls, no
   `tool_describe`/`session_search`, stop when done) is in
   `weft-marketing-factory` and loaded by every routine.
