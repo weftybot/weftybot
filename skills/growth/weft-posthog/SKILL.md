@@ -79,13 +79,27 @@ allowlist. If a task seems to need a write, open a `needs-human` issue instead.
 ## Working queries
 
 - Always pass an explicit UTC date range and a reasonable row limit.
-- Confirm exact event names with the operator or the existing Weft project
-  before assuming: signup, activation, `$pageview`, page views, etc.
+- **Weft event definitions (confirmed 2026-12-31):**
+  - **Signup proxy = `signed_in`.** There is no `user_signed_up` event for
+    `product=weft` (that event belongs to other products in the project). Count
+    people with `signed_in`, ideally first-ever `signed_in` per person/team; it
+    also fires on sign-ins, so call it "signed-in people" / signup proxy, not a
+    perfect new-account counter.
+  - **Paid conversion = `plan_started`**; churn = `plan_lapsed`. They should
+    carry `monthly_usd`, `servers`, `currency`, `interval`, `discounted` (from
+    Weft #556 / PR #803, released v0.1.17). Verify those properties exist in
+    live events before summing revenue; if absent (e.g. the last `plan_started`
+    was 2026-12-19, before the fix), report revenue as unverified — never invent
+    MRR.
+  - **Top of funnel = `$pageview` and `cta_click`**, with UTM/ref attribution.
+  - **Active teams = `team_active`**, including its `paying` property.
+  - `user_signed_up` is not a Weft event; ignore it for Weft counts.
 - Useful measurements:
-  - signups in trailing 30 days and this month vs previous
+  - `signed_in` people in trailing 30 days and this month vs previous
+  - paid conversions (`plan_started`/`plan_lapsed`) and `team_active` `paying`
   - sessions / pageviews by `$referrer` / UTM (`utm_source=x`)
-  - landing-page views → signup conversion
-  - funnel drop-off: pageview → signup → activation
+  - landing-page views → signup proxy conversion
+  - funnel drop-off: pageview → `cta_click` → `signed_in` → `plan_started`
   - top pages and top events from X
 - Prefer aggregate counts and rates. Do not pull emails, names, IPs, session
   recordings, or individual person paths into public artifacts.

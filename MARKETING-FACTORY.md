@@ -33,8 +33,9 @@ signal ──> needs-brief ──> needs-copy ──> needs-media ──> needs-
 Types: `content`, `seo`, `reply`, `experiment`, `landing-page`,
 `marketplace`, `factory-watch`, `signal`.
 
-Stages: `needs-brief`, `needs-copy`, `needs-media`, `needs-review`,
-`needs-fix`, `ready-to-publish`, `published`, `measuring`, `keep`, `kill`.
+Stages: `needs-brief`, `needs-copy`, `needs-experiment`, `needs-media`,
+`needs-review`, `needs-fix`, `ready-to-publish`, `published`, `measuring`,
+`keep`, `kill`.
 
 Control: `needs-human`, `hold`, `stop-all`, `urgent`.
 

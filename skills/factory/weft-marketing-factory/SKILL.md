@@ -25,9 +25,9 @@ Types: `content`, `seo`, `reply`, `experiment`, `landing-page`, `marketplace`,
 `factory-watch`, `signal`.
 
 Stages:
-`signal` → `needs-brief` → `needs-copy` → `needs-media` → `needs-review`
-→ (`needs-fix` → `needs-review`) → `ready-to-publish` → `published` → `measuring`
-→ `keep` | `kill`.
+`signal` → `needs-brief` → `needs-copy` (or `needs-experiment`) → `needs-media`
+→ `needs-review` → (`needs-fix` → `needs-review`) → `ready-to-publish`
+→ `published` → `measuring` → `keep` | `kill`.
 
 Control: `needs-human`, `hold`, `stop-all`, `urgent`.
 
