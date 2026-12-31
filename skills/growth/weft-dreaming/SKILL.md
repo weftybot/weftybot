@@ -25,12 +25,17 @@ ideas. It is not free-form rambling and it never bypasses the factory.
 
 ## Inputs
 
-- Hermes memory + `session_search` of past campaigns, mistakes and operator
-  corrections.
-- The host ledger: what posted, what worked, what flopped, what was killed.
-- Open/recently closed issues in `Weftsh/weft` and `Weftsh/mill`, Search Console
-  queries/pages, PostHog aggregates, X observations.
+- The host ledger tail and recent issue/PR decisions: what posted, what worked,
+  what flopped, what was killed, operator corrections.
+- Open/recently closed issues in `weftsh/weft`, `Weftsh/mill` and
+  `weftybot/weftybot`, Search Console only if connected, and PostHog Weft
+  aggregates (at most 2 small queries).
+- RSS/competitor feeds only when needed for evidence.
 - Brand facts and current experiments.
+
+Do **not** use `session_search`, Hermes memory tools, X browsing, or full-page
+`web_extract` tours here; the dreamer cron gate already skips when the signal
+backlog is full, so keep the session short and bounded.
 
 ## Questions to dream on
 
@@ -77,4 +82,5 @@ now / no” is a valid, logged outcome.
   publish) still applies.
 - Never post directly from a dream. Never change hard guardrails or spend money.
 - If an idea repeats a `kill` item, require new evidence before resurfacing it.
-- Save useful insights as memories or dated lessons, not as public essays.
+- Save useful insights as dated lessons in skills or a host ledger note, not as
+  public essays or memories.

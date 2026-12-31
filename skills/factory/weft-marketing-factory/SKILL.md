@@ -87,6 +87,22 @@ Rules:
 - If behind the 10-signups/month pace, narrow to the best measured bets instead
   of adding more bets. “Kill” and “not now” are valid outcomes.
 
+## Token discipline (every routine)
+
+- A pre-run script gate supplies the work queue; trust it. Do not re-list all
+  issues, re-read a large file, or reload an already-attached skill.
+- Batch shell calls and print compact summaries only (`--jq`, `head -40`,
+  selected fields). Never dump full JSON, HTML, logs, or whole files.
+- Cap web research: at most 2 `web_search`/`web_extract` calls per routine
+  unless a fact cannot be verified otherwise; summarize immediately.
+- PostHog: Weft project only, explicit UTC range, aggregates only, at most 2–3
+  small queries; no raw event dumps, no PII.
+- Do not call `tool_describe`/`tool_search` for an available tool, or load
+  extra skills that are not needed. No `session_search`.
+- Keep reasoning brief; stop as soon as the item is advanced or decided.
+  Target ≤12 tool calls per routine (except publishing or media builds).
+- No work -> finish immediately and log one ledger line; no exploratory tours.
+
 ## Control and safety
 
 - On any open issue `stop-all` -> stop all autonomous marketing work until it is

@@ -64,6 +64,32 @@ APIs.
 - **Email — optional later**, only if inbox access is set up cleanly.
 - **Everything else — no paid or unnecessary MCPs.**
 
+## Token hygiene (2026-12-31)
+
+- Every routine runs `reasoning_effort: low`, loads 2–5 trimmed skills (not the
+  old 5–7), has a per-job toolset allowlist, and no longer carries
+  `context_from: self` continuity.
+- Pre-run gates (`scripts/gates/` on the host at `~/.hermes/scripts/weft-gate-*.py`)
+  check GitHub first. If the queue is empty they print nothing, so Hermes skips
+  the LLM call entirely (zero tokens). When work exists the gate prints a compact
+  work queue as Script Output. The dreamer gate sleeps when open signals ≥3 or
+  active WIP ≥4.
+- `mcp_servers.posthog.tools.include: [exec]` exposes only PostHog's `exec`
+  query tool (no 51 KB tool-describe dumps).
+- Compression: `threshold_tokens: 48000`, `proactive_prune_tokens: 32000`,
+  `protect_last_n: 12`, `protect_first_n: 0`. Unused toolsets are stripped
+  (`image_gen`, `tts`, `memory`, `session_search`, `delegation`, `cronjob`,
+  `computer_use`, `mobile_device`, etc.); global `reasoning_effort: low`;
+  skill-creation nudges are off.
+- Seeded Hermes skills not used by WeftyBot were moved to
+  `~/.hermes/skills-archive/` (restorable); only the 15 WeftyBot skills plus
+  `github`, `hyperframes` and `rss-feeds` remain indexed.
+- `x-engagement` runs twice daily (09:30, 15:30 ET). Publisher still has three
+  windows but only wakes when `ready-to-publish` exists.
+- Token discipline (compact `--jq` output, capped web/PostHog calls, no
+  `tool_describe`/`session_search`, stop when done) is in
+  `weft-marketing-factory` and loaded by every routine.
+
 ## Community plugins worth reviewing later (not installed)
 
 These are third-party, pinned in Hermes' catalog; review the code before
