@@ -87,6 +87,11 @@ APIs.
 - `x-engagement` runs four times daily (09:30, 12:30, 15:30, 18:30 ET) with a
   strict tool-call budget. Publisher still has three windows but only wakes when
   `ready-to-publish` exists.
+- X warm-up (2027-01-02 onward): `X_DAILY_REPLY_CAP=1`,
+  `X_DAILY_LIKE_CAP=1`, `X_DAILY_BOOKMARK_CAP=2` shared across all WeftyBot
+  jobs. Likes/bookmarks require reading the post first, are optional, and never
+  automate follows/unfollows or fill quotas. Operator manual timeline activity
+  still does the heavy lifting on trust.
 - `viral-scout` runs daily at 07:45 ET: studies high-performing public X posts
   and tracks self-hosting/dev influencers who teach non-technical audiences.
   Appends post/format observations to `~/.hermes/weftybot/x-viral-notes.jsonl`

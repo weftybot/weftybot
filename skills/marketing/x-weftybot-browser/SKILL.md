@@ -93,6 +93,27 @@ content less discoverable, DMs filtered).
   answers; no quote tweets, DMs, repeated text, or mass activity.
 - Any X warning/notice/CAPTCHA → pause immediately and recreate `PAUSED_X`.
 
+## Likes and bookmarks (research + light engagement)
+
+While @WeftyBot is under graduated access, keep these deliberately tiny and
+genuine:
+
+- **Read the post/thread first.** No liking or bookmarking from a search snippet
+  alone.
+- **Bookmark up to 2 helpful posts per ET day** across all WeftyBot jobs
+  (`~/.hermes/weftybot/X_DAILY_BOOKMARK_CAP`). Use bookmarks for formats,
+  explainers, data and self-hosting educator lessons worth reusing; record the
+  public URL and why in `x-viral-notes.jsonl` or the ledger.
+- **Like up to 1 genuinely useful post per ET day** across all WeftyBot jobs
+  (`~/.hermes/weftybot/X_DAILY_LIKE_CAP`). Optional — zero is fine. Never like
+  own posts, rage-bait, engagement bait, giveaways, competitor attacks or
+  anything you did not read.
+- Check today's ledger for actions already taken before liking/bookmarking; caps
+  are shared across jobs. Never unlike/unbookmark, never automate
+  follow/unfollow, no rapid clicking, no filling a quota.
+- Log each action to the host ledger (`timestamp | action | target URL |
+  result`) and read back the UI state.
+
 ## Pacing limits (conservative defaults)
 
 - Original posts: max 4–6 per day, at least 45 minutes apart.
