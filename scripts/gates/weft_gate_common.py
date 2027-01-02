@@ -17,6 +17,8 @@ import sys
 REPO = "weftybot/weftybot"
 ERRLOG = pathlib.Path("/home/hermes/.hermes/weftybot/gate-errors.log")
 PAUSED = pathlib.Path("/home/hermes/.hermes/weftybot/FACTORY_PAUSED")
+PAUSED_X = pathlib.Path("/home/hermes/.hermes/weftybot/PAUSED_X")
+PAUSED_ANY = pathlib.Path("/home/hermes/.hermes/weftybot/PAUSED")
 STAGES = {
     "needs-brief", "needs-copy", "needs-experiment", "needs-media",
     "needs-review", "needs-fix", "ready-to-publish",
@@ -113,6 +115,9 @@ def _gate(job: str) -> None:
             title = " ".join(str(pr.get("title") or "").split())[:120]
             lines.append(f'- #{pr.get("number")} [{labels}] {title} (updated {pr.get("updatedAt")})')
         _emit(lines)
+        return
+
+    if job in {"publisher", "x-engagement"} and (PAUSED_X.exists() or PAUSED_ANY.exists()):
         return
 
     issues = _issues()
