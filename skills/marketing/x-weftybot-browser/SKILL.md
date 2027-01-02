@@ -36,12 +36,20 @@ setup; `xurl` is not used.
    — `?` when the URL has no query string, `&` when it does; lowercase
    kebab-case values, no spaces. Tag only `weft.sh` links — not `app.weft.sh`,
    GitHub, or third-party links. One primary tracked link per post.
-   Post keys: originals `YYYY-MM-DD-<slug>-NN` (same stem as the media file),
-   replies `reply-YYYY-MM-DD-<slug>-NN`, bio link campaign `profile` content
-   `bio` (static URL, credited to profile only), pinned post
-   `pinned-YYYY-MM-DD-<slug>`.
+   Post keys are filled at send time: originals use the real date, slug and
+   index (e.g. `2027-01-02-move-from-vercel-01`), replies prefix `reply-`
+   (e.g. `reply-2027-01-02-vercel-bill-01`), bio link campaign `profile`
+   content `bio` (static URL, credited to profile only), pinned post
+   `pinned-<date>-<slug>`.
+   **Never paste a placeholder URL or template token into X.** If no real
+   tracked link is useful, omit the link entirely.
    X counts every URL as 23 characters toward the 280 limit — count drafts with
    the URL replaced by 23 chars.
+   **Mandatory URL guard before posting/reply/quote:** run
+   `python3 /home/hermes/weftybot/scripts/weft_url_guard.py "$DRAFT"` on the
+   exact text. If it prints `BLOCK` or exits non-zero, do not publish; remove or
+   fix the URL. The guard rejects placeholder tokens (`...`, `YYYY-MM-DD`,
+   `<...>`, `{...}`) and `weft.sh` links that do not return HTTP 200.
 3. Attach media generated with `weft-media-studio` whenever possible.
 4. Enter text in the composer, verify the visible text and media thumbnail, then
    publish.

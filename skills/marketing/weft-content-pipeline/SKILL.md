@@ -91,6 +91,16 @@ invent a separate changelog from individual PR titles.
    real screenshot/clip from `weft-media-studio`, and a tracked link.
 4. Publish with `x-weftybot-browser`; read back and log.
 
+## URL hygiene
+
+- Never put a literal placeholder or template URL in a post, reply, quote,
+  issue comment or prompt. Write the real destination and UTM values at send
+  time; if no link is useful, omit it.
+- Before posting or replying, validate the exact draft text:
+  `python3 /home/hermes/weftybot/scripts/weft_url_guard.py "$DRAFT"`.
+  Any `BLOCK` result (placeholder token or non-200 `weft.sh` URL) stops the
+  post until fixed.
+
 ## Replies
 
 - Search for people publicly asking for help moving off a competitor or
