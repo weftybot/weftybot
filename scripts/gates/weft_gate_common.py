@@ -117,7 +117,7 @@ def _gate(job: str) -> None:
         _emit(lines)
         return
 
-    if job in {"publisher", "x-engagement"} and (PAUSED_X.exists() or PAUSED_ANY.exists()):
+    if job in {"publisher", "x-engagement", "viral-scout"} and (PAUSED_X.exists() or PAUSED_ANY.exists()):
         return
 
     issues = _issues()
