@@ -19,6 +19,49 @@ ERRLOG = pathlib.Path("/home/hermes/.hermes/weftybot/gate-errors.log")
 PAUSED = pathlib.Path("/home/hermes/.hermes/weftybot/FACTORY_PAUSED")
 PAUSED_X = pathlib.Path("/home/hermes/.hermes/weftybot/PAUSED_X")
 PAUSED_ANY = pathlib.Path("/home/hermes/.hermes/weftybot/PAUSED")
+LEDGER = pathlib.Path("/home/hermes/.hermes/weftybot/ledger.jsonl")
+X_DAILY_REPLY_CAP = pathlib.Path("/home/hermes/.hermes/weftybot/X_DAILY_REPLY_CAP")
+
+
+def _et_now() -> dt.datetime:
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("America/New_York"))
+    except Exception:
+        return dt.datetime.now(dt.timezone(dt.timedelta(hours=-5)))
+
+
+def _replies_today() -> int:
+    now = _et_now()
+    count = 0
+    try:
+        lines = LEDGER.read_text(encoding="utf-8", errors="ignore").splitlines()
+    except OSError:
+        return 0
+    for line in lines:
+        try:
+            item = json.loads(line)
+        except Exception:
+            continue
+        if item.get("action") != "reply":
+            continue
+        if str(item.get("result") or "published") in {"failed", "blocked"}:
+            continue
+        ts = str(item.get("ts") or "")
+        try:
+            when = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(now.tzinfo)
+            if when.date() == now.date():
+                count += 1
+        except Exception:
+            continue
+    return count
+
+
+def _x_daily_reply_cap() -> int:
+    try:
+        return max(0, int(X_DAILY_REPLY_CAP.read_text().strip()))
+    except Exception:
+        return 1
 STAGES = {
     "needs-brief", "needs-copy", "needs-experiment", "needs-media",
     "needs-review", "needs-fix", "ready-to-publish",
@@ -213,7 +256,13 @@ def _gate(job: str) -> None:
     elif job == "weekly-review":
         _emit(["weekly-review gate: RUN"])
     elif job == "x-engagement":
-        _emit(["x-engagement gate: RUN"])
+        cap = _x_daily_reply_cap()
+        if cap <= 0:
+            return
+        used = _replies_today()
+        if used >= cap:
+            return
+        _emit([f"x-engagement gate: RUN (replies today={used}/{cap})"])
     elif job == "viral-scout":
         if pathlib.Path("/home/hermes/.hermes/weftybot/X_VIRAL_PAUSED").exists():
             return

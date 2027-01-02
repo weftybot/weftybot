@@ -77,6 +77,22 @@ setup; `xurl` is not used.
   `~/.hermes/weftybot/x-viral-notes.jsonl`; use only as inspiration for
   original, verified Weft content — never copy text or assets.
 
+## Graduated-access warm-up (active 2027-01-02)
+
+@WeftyBot is under X's graduated-access trust check (human-verification notice:
+content less discoverable, DMs filtered).
+
+- Trust is built by **genuine human-paced activity**, mostly the operator on
+  their own device (timeline scrolling, follows, likes, real replies).
+- WeftyBot does **not** automate likes/follows/DMs, use pods/bought engagement
+  or try to look like a human; it only posts genuinely useful, original replies.
+- **Reply cap:** 1 WeftyBot reply per ET day total across publisher and
+  x-engagement (`~/.hermes/weftybot/X_DAILY_REPLY_CAP`; the x-engagement gate
+  enforces it). Optional replies only — zero is better than filler.
+- During warm-up: no links in replies unless the person asks or the link directly
+  answers; no quote tweets, DMs, repeated text, or mass activity.
+- Any X warning/notice/CAPTCHA → pause immediately and recreate `PAUSED_X`.
+
 ## Pacing limits (conservative defaults)
 
 - Original posts: max 4–6 per day, at least 45 minutes apart.
