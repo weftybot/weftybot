@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-click DigitalOcean connect — first-run flow</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --band: #ebe5d8;
+    --card: #fbf9f4;
+    --ink: #1f1e1b;
+    --ink-soft: #45423b;
+    --muted: #68645b;
+    --rule: #d6cebd;
+    --clay: #c96442;
+    --clay-deep: #a1462a;
+    --olive: #6f7548;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 52px 84px 40px;
+    display: flex;
+    flex-direction: column;
+  }
+  .mono { font-family: ui-monospace, 'DejaVu Sans Mono', 'Liberation Mono', monospace; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .eyebrow {
+    color: var(--clay-deep);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 40px; height: 40px; display: block; }
+  .brand .word { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+
+  h1 {
+    margin-top: 34px;
+    font-size: 82px;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    max-width: 1360px;
+  }
+  h1 em {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--clay);
+  }
+
+  .lede {
+    margin-top: 26px;
+    font-size: 29px;
+    line-height: 1.38;
+    color: var(--ink-soft);
+    max-width: 1150px;
+    letter-spacing: -0.005em;
+  }
+  .lede b { color: var(--ink); font-weight: 500; }
+
+  .spacer { flex: 1; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+  .step {
+    background: var(--card);
+    border: 1.5px solid var(--rule);
+    border-radius: 10px;
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 166px;
+  }
+  .step .num {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--clay-deep);
+  }
+  .step .title {
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+  .step .sub {
+    font-size: 20px;
+    line-height: 1.32;
+    color: var(--muted);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1.5px solid var(--rule);
+    padding-top: 18px;
+  }
+  .footer .url { font-size: 21px; font-weight: 500; color: var(--ink); }
+  .footer .url .slash { color: var(--clay); }
+  .footer .fine { font-size: 17px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .footer .fine b { color: var(--ink-soft); font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="eyebrow">First-run flow</div>
+    <div class="brand">
+      <img src="weft-favicon.svg" alt="">
+      <span class="word">Weft</span>
+    </div>
+  </div>
+
+  <h1>GitHub sign-in to<br>a live app in <em>one click.</em></h1>
+
+  <div class="lede">
+    Connect DigitalOcean, approve Weft, and your <b>first server starts in your own account</b>.
+    Pick a repo while it boots. No API token to paste.
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <div class="title">GitHub sign-in</div>
+      <div class="sub">Your team, your repos. No server setup yet.</div>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <div class="title">Connect DigitalOcean</div>
+      <div class="sub">Approve Weft in your DO account. No API token to paste.</div>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <div class="title">Pick a repo while it boots</div>
+      <div class="sub">Your first server starts in your own account.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="url mono">weft.sh<span class="slash">/</span></div>
+    <div class="fine"><b>Bring your own server.</b> DigitalOcean bills you directly. Weft is $5/month once your app is live, or free to self-host.</div>
+  </div>
+</body>
+</html>
